@@ -1,7 +1,16 @@
 import axios from 'axios';
 
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
+if (import.meta.env.PROD && !configuredApiUrl) {
+  throw new Error('VITE_API_URL debe configurarse al compilar el frontend de producción.');
+}
+
+const apiBaseURL = (
+  configuredApiUrl || (import.meta.env.DEV ? 'http://localhost:4000/api' : '')
+).replace(/\/+$/, '');
+
 export const api = axios.create({
-  baseURL: 'http://localhost:4000/api',
+  baseURL: apiBaseURL,
 });
 
 api.interceptors.request.use((config) => {
