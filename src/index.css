@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-petcare-green-50: #F0F7F4;
+  --color-petcare-green-100: #E1EFEA;
+  --color-petcare-green-200: #B8DCD0;
+  --color-petcare-green-500: #1B5E4B;
+  --color-petcare-green-600: #154A3B;
+  --color-petcare-green-[#1B5E4B]: #1B5E4B;
+}
+
+body {
+  background-color: #F8FAF9;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
