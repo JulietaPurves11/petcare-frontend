@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Calendar, Clock, Plus, XCircle, CheckCircle2, AlertCircle } from 'lucide-react';
 import { api } from '../../api/axios';
 import type { Appointment } from '../../types';
-import { formatLocalTime } from '../../utils/date';
+import { formatClinicDate, formatLocalTime } from '../../utils/date';
 
 type AppointmentFilter = 'all' | 'upcoming' | 'completed' | 'cancelled';
 
@@ -187,7 +187,6 @@ export const MyAppointments: React.FC = () => {
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {displayedList.map((app) => {
-            const dateObj = new Date(app.dateTime);
             return (
               <div
                 key={app.id}
@@ -206,11 +205,7 @@ export const MyAppointments: React.FC = () => {
                 <div className="flex items-center gap-4 text-xs text-gray-500 border-t border-gray-50 pt-3">
                   <span className="flex items-center gap-1.5">
                     <Calendar className="w-3.5 h-3.5 text-gray-400" />
-                    {dateObj.toLocaleDateString('es-AR', {
-                      day: '2-digit',
-                      month: 'short',
-                      year: 'numeric',
-                    })}
+                    {formatClinicDate(app.dateTime)}
                   </span>
                   <span className="flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-gray-400" />

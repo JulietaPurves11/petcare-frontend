@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { api } from '../../api/axios';
 import type { Appointment } from '../../types';
-import { formatLocalTime } from '../../utils/date';
+import { formatClinicDate, formatLocalTime } from '../../utils/date';
 import { StaffAppointmentModal } from '../../components/admin/StaffAppointmentModal';
 
 type StatusFilter = 'ALL' | Appointment['status'];
@@ -145,12 +145,7 @@ export const Agenda: React.FC = () => {
   );
 
   const formatDate = (dateTimeStr: string) => {
-    const d = new Date(dateTimeStr);
-    return d.toLocaleDateString('es-AR', {
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric',
-    });
+    return formatClinicDate(dateTimeStr);
   };
 
   const formatTime = (dateTimeStr: string) => {

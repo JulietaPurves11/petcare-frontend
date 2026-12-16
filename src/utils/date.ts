@@ -1,8 +1,34 @@
+export const CLINIC_TIME_ZONE = 'America/Argentina/Buenos_Aires';
+
+const clinicDateTimeParts = (date: Date) => {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: CLINIC_TIME_ZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+  const value = (type: Intl.DateTimeFormatPartTypes) =>
+    Number(parts.find((part) => part.type === type)?.value);
+
+  return {
+    year: value('year'),
+    month: value('month'),
+    day: value('day'),
+    hour: value('hour'),
+    minute: value('minute'),
+    second: value('second'),
+  };
+};
+
 export const getLocalDateInputValue = (date: Date = new Date()): string => {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+  const { year, month, day } = clinicDateTimeParts(date);
+  const monthText = String(month).padStart(2, '0');
+  const dayText = String(day).padStart(2, '0');
+  return `${year}-${monthText}-${dayText}`;
 };
 
 export const getAgeInYears = (birthDate: string | null): number | undefined => {
@@ -34,8 +60,26 @@ export const formatLocalTime = (dateTime: string): string => {
   if (Number.isNaN(date.getTime())) return '';
 
   return new Intl.DateTimeFormat('es-AR', {
+    timeZone: CLINIC_TIME_ZONE,
     hour: '2-digit',
     minute: '2-digit',
     hourCycle: 'h23',
+  }).format(date);
+};
+
+export const formatClinicDate = (
+  dateTime: string,
+  options: Intl.DateTimeFormatOptions = {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  }
+): string => {
+  const date = new Date(dateTime);
+  if (Number.isNaN(date.getTime())) return '';
+
+  return new Intl.DateTimeFormat('es-AR', {
+    ...options,
+    timeZone: CLINIC_TIME_ZONE,
   }).format(date);
 };

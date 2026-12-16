@@ -4,7 +4,7 @@ import { Bell, Plus, ChevronRight, HeartHandshake } from 'lucide-react';
 import { api } from '../../api/axios';
 import { useAuth } from '../../context/AuthContext';
 import type { Pet, Appointment } from '../../types';
-import { formatLocalTime, getAgeInYears } from '../../utils/date';
+import { formatClinicDate, formatLocalTime, getAgeInYears } from '../../utils/date';
 
 export const MyPets: React.FC = () => {
   const { user } = useAuth();
@@ -150,12 +150,12 @@ useEffect(() => {
             {/* Caja de fecha */}
             <div className="bg-petcare-green-50 text-petcare-green-500 rounded-xl w-12 h-14 flex flex-col items-center justify-center shrink-0">
               <span className="text-[10px] font-bold uppercase">
-                {new Date(nextAppointment.dateTime).toLocaleDateString('es-AR', {
+                {formatClinicDate(nextAppointment.dateTime, {
                   month: 'short',
                 })}
               </span>
               <span className="text-lg font-extrabold leading-none mt-0.5">
-                {new Date(nextAppointment.dateTime).toLocaleDateString('es-AR', {
+                {formatClinicDate(nextAppointment.dateTime, {
                   day: 'numeric',
                 })}
               </span>
