@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { User, Mail, Lock, Eye, EyeOff, ArrowLeft } from 'lucide-react';
+import { User, Mail, Lock, Eye, EyeOff, ArrowLeft, PawPrint } from 'lucide-react';
 import { api } from '../api/axios';
 import { useAuth } from '../context/AuthContext';
 import type { AuthResponse } from '../types';
@@ -48,10 +48,21 @@ export const Register: React.FC = () => {
     <div className="min-h-screen bg-[#F8FAF9] flex flex-col justify-center items-center p-4">
       <div className="w-full max-w-md bg-white rounded-3xl p-6 shadow-sm border border-gray-100 relative">
         
-        {/* Botón Volver */}
-        <Link to="/login" className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-gray-50 border border-gray-200 mb-4 text-gray-600">
-          <ArrowLeft className="w-5 h-5" />
-        </Link>
+        <div className="mb-5 flex items-center justify-between gap-3">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 rounded-lg py-2 text-xs font-semibold text-gray-500 transition-colors hover:text-[#1B5E4B]"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Volver al inicio
+          </Link>
+          <Link to="/" aria-label="PetCare inicio" className="flex shrink-0 items-center gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1B5E4B] text-white">
+              <PawPrint className="h-4 w-4" />
+            </span>
+            <span className="text-lg font-bold text-[#1B5E4B]">PetCare</span>
+          </Link>
+        </div>
 
         {/* Encabezado */}
         <h1 className="text-2xl font-bold text-gray-900 mb-1">Un buen comienzo.</h1>
